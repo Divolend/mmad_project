@@ -28,7 +28,7 @@ for year in range(2011,2024):
 with (root/'data/x5_quarterly.csv').open('w',encoding='utf-8-sig',newline='') as f:
     writer=csv.DictWriter(f,fieldnames=['period','revenue','gross_profit']); writer.writeheader(); writer.writerows(rows)
 metadata={'publisher':'X5 Group','source_url':'https://www.x5.ru/wp-content/uploads/2025/05/financial_and_operating_results_q1_2024.xlsx',
-          'landing_url':'https://www.x5.ru/ru/investors/financial-and-operational-results/','access_date':'2026-12-03',
+          'landing_url':'https://www.x5.ru/ru/investors/financial-and-operational-results/','access_date':'2026-11-03',
           'sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'bytes':source.stat().st_size,
           'scope':'X5 Retail Group N.V. 2011Q1–2024Q1, comparable IAS 17 columns as labelled by publisher',
           'units':'billion nominal RUB','provenance':provenance,'annual_reconciliation':checks,
