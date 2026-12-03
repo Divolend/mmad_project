@@ -1,0 +1,78 @@
+"""Local-only research interface. Run: python server.py"""
+import csv, io, json, math, sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse
+import numpy as np
+from forecast import ROOT, LABELS, MODELS, load_data, predict
+
+def validate_rows(rows):
+    if not isinstance(rows,list) or not 28<=len(rows)<=500:
+        raise ValueError('Нужно от 28 до 500 кварталов.')
+    result=[]; previous=None
+    for r in rows:
+        period=str(r['period'])
+        if len(period)!=6 or period[4]!='Q' or not period[:4].isdigit() or period[-1] not in '1234':
+            raise ValueError('Формат периода: 2024Q1.')
+        code=int(period[:4])*4+int(period[-1])-1
+        if previous is not None and code!=previous+1:
+            raise ValueError('В CSV есть пропуск, повтор или нарушен порядок кварталов.')
+        previous=code; item={'period':period}
+        for key in LABELS:
+            value=float(r[key])
+            if not math.isfinite(value) or value<=0:
+                raise ValueError('Показатели должны быть конечными положительными числами, млрд руб.')
+            item[key]=value
+        result.append(item)
+    return result
+
+def forecast_request(body):
+    rows=validate_rows(body.get('rows') or load_data())
+    target=body.get('target','revenue'); model=body.get('model','ridge')
+    if target not in LABELS or model not in MODELS:
+        raise ValueError('Неизвестный показатель или модель.')
+    horizon=int(body.get('horizon',4))
+    if horizon not in range(1,5): raise ValueError('Горизонт от 1 до 4 кварталов.')
+    shock=float(body.get('shock',5))
+    if not math.isfinite(shock) or not 0<=shock<=30: raise ValueError('Стресс от 0 до 30%.')
+    research=json.loads((ROOT/'results/research.json').read_text(encoding='utf-8'))
+    original=rows==load_data()
+    params=research['targets'][target]['models'][model]['params'] if original else {'alpha':0.1,'gamma':0.05}
+    values=[r[target] for r in rows]
+    predictions=predict(values,model,params,horizon,int(rows[0]['period'][-1]))
+    last=int(rows[-1]['period'][:4])*4+int(rows[-1]['period'][-1])-1
+    future=[]
+    for h,p in enumerate(predictions,1):
+        code=last+h
+        future.append({'period':f'{code//4}Q{code%4+1}','point':p,'stress_minus':p*(1-shock/100),'stress_plus':p*(1+shock/100)})
+    return {'rows':rows,'forecast':future,'params':params,'original_dataset':original,'shock':shock,
+            'notice':'Условный стресс ± заданный %. Он не является вероятностным интервалом или оценкой влияния ставки/инфляции.'}
+
+class Handler(BaseHTTPRequestHandler):
+    def send(self,status,data,mime='application/json; charset=utf-8'):
+        raw=data if isinstance(data,bytes) else json.dumps(data,ensure_ascii=False,allow_nan=False).encode()
+        self.send_response(status); self.send_header('Content-Type',mime)
+        self.send_header('Content-Length',str(len(raw))); self.send_header('X-Content-Type-Options','nosniff')
+        self.end_headers(); self.wfile.write(raw)
+    def do_GET(self):
+        path=urlparse(self.path).path
+        if path=='/': return self.send(200,(ROOT/'web/index.html').read_bytes(),'text/html; charset=utf-8')
+        if path=='/api/data': return self.send(200,{'rows':load_data(),'research':json.loads((ROOT/'results/research.json').read_text(encoding='utf-8'))})
+        if path=='/api/provenance': return self.send(200,json.loads((ROOT/'data/provenance.json').read_text(encoding='utf-8')))
+        if path=='/data.csv': return self.send(200,(ROOT/'data/x5_quarterly.csv').read_bytes(),'text/csv; charset=utf-8')
+        return self.send(404,{'error':'Страница не найдена'})
+    def do_POST(self):
+        if self.path!='/api/predict': return self.send(404,{'error':'Маршрут не найден'})
+        try:
+            length=int(self.headers.get('Content-Length','0'))
+            if not 0<length<=200000: raise ValueError('Недопустимый размер запроса.')
+            body=json.loads(self.rfile.read(length))
+            self.send(200,forecast_request(body))
+        except (ValueError,TypeError,KeyError,OverflowError,np.linalg.LinAlgError) as e:
+            self.send(400,{'error':str(e)})
+    def log_message(self,fmt,*args): pass
+
+if __name__=='__main__':
+    port=int(sys.argv[1]) if len(sys.argv)>1 else 8765
+    print(f'Откройте http://127.0.0.1:{port} . Остановка: Ctrl+C',flush=True)
+    ThreadingHTTPServer(('127.0.0.1',port),Handler).serve_forever()
