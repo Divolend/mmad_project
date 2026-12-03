@@ -45,8 +45,10 @@ def training(values, start_quarter):
 def fit(values, model, params=None, start_quarter=1):
     params=params or {}
     a=np.asarray(values,dtype=float)
-    if len(a)<12 or np.any(a<=0) or not np.all(np.isfinite(a)):
+    if a.ndim != 1 or len(a)<12 or np.any(a<=0) or not np.all(np.isfinite(a)):
         raise ValueError('Для модели нужны положительные значения минимум за 12 кварталов.')
+    if isinstance(start_quarter, bool) or start_quarter not in (1, 2, 3, 4):
+        raise ValueError('Начальный квартал должен быть от 1 до 4.')
     result={'model':model,'values':a,'start_quarter':start_quarter}
     if model in ['seasonal_naive','seasonal_growth']:
         return result
@@ -58,10 +60,14 @@ def fit(values, model, params=None, start_quarter=1):
     result.update(mu=mu,scale=scale,mean=float(y.mean()))
     centered=y-y.mean()
     alpha=float(params.get('alpha',1.0))
+    if not math.isfinite(alpha) or alpha <= 0:
+        raise ValueError('Параметр α должен быть конечным положительным числом.')
     if model=='ridge':
         result['beta']=np.linalg.solve(X.T@X+alpha*np.eye(X.shape[1]),X.T@centered)
     else:
         gamma=float(params.get('gamma',0.2))
+        if not math.isfinite(gamma) or gamma <= 0:
+            raise ValueError('Параметр γ должен быть конечным положительным числом.')
         K=np.exp(-gamma*((X[:,None,:]-X[None,:,:])**2).sum(2))
         result.update(X=X,gamma=gamma,weights=np.linalg.solve(K+alpha*np.eye(len(X)),centered))
     return result
@@ -82,12 +88,18 @@ def next_value(fitted, history):
             kernel=np.exp(-fitted['gamma']*((fitted['X']-x)**2).sum(1))
             g=float(fitted['mean']+kernel@fitted['weights'])
     # A numerical guard, not a fitted economic constraint.
-    if abs(g)>5:
+    if not math.isfinite(g) or abs(g)>5:
         raise ValueError('Модель дала неустойчивый прогноз. Проверьте ряд.')
-    return float(a[-4]*math.exp(g))
+    log_value = math.log(float(a[-4])) + g
+    if log_value > math.log(np.finfo(float).max):
+        raise ValueError('Прогноз выходит за допустимый числовой диапазон.')
+    value = float(a[-4]) * math.exp(g)
+    if not math.isfinite(value) or value <= 0:
+        raise ValueError('Прогноз выходит за допустимый числовой диапазон.')
+    return value
 
 def predict(values, model, params=None, horizon=1, start_quarter=1):
-    if horizon not in range(1,5):
+    if isinstance(horizon, bool) or not isinstance(horizon, (int, np.integer)) or horizon not in range(1,5):
         raise ValueError('Горизонт должен быть от 1 до 4 кварталов.')
     fitted=fit(values,model,params,start_quarter)
     history=list(values); out=[]
@@ -178,6 +190,23 @@ def main():
     rows=load_data(); result=run_research(rows)
     (ROOT/'results').mkdir(exist_ok=True)
     (ROOT/'results/research.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+    # Keep every exported table in sync with the same completed experiment.
+    metric_fields = ['indicator','model','selected','validation_smape','test_mae_billion_rub',
+                     'test_rmse_billion_rub','test_smape','test_mase']
+    forecast_fields = ['indicator','origin','period','point_billion_rub','lower_empirical80',
+                       'upper_empirical80','stress_minus5','stress_plus5']
+    with (ROOT/'results/metrics.csv').open('w',encoding='utf-8-sig',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=metric_fields);writer.writeheader()
+        for target,r in result['targets'].items():
+            for model,m in r['models'].items():
+                writer.writerow(dict(zip(metric_fields,[target,model,model==r['selected'],
+                    m['validation']['sMAPE'],m['test']['MAE'],m['test']['RMSE'],m['test']['sMAPE'],m['test']['MASE']])))
+    with (ROOT/'results/forecast.csv').open('w',encoding='utf-8-sig',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=forecast_fields);writer.writeheader()
+        for target,r in result['targets'].items():
+            for row in r['forecast']:
+                writer.writerow(dict(zip(forecast_fields,[target,rows[-1]['period'],row['period'],row['point'],
+                    row['lower80'],row['upper80'],row['stress_minus5'],row['stress_plus5']])))
     for target,r in result['targets'].items():
         print(target,'selected:',r['selected'])
         for model,m in r['models'].items(): print(model,m['params'],'validation',round(m['validation']['sMAPE'],3),'test',m['test'])

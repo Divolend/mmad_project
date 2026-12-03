@@ -1,6 +1,6 @@
-import math, unittest
+import math, unittest, copy
 import numpy as np
-from forecast import load_data, predict, fit, training, backtest
+from forecast import load_data, predict, fit, training, backtest, run_research, MODELS
 from server import validate_rows, forecast_request
 
 class ForecastTests(unittest.TestCase):
@@ -37,4 +37,66 @@ class ForecastTests(unittest.TestCase):
         self.assertAlmostEqual(out['stress_minus'],out['point']*.9)
         self.assertNotIn('lower80',out)
 
+    def test_constant_series_all_models(self):
+        for model in MODELS:
+            with self.subTest(model=model):
+                np.testing.assert_allclose(predict([17.0]*32,model,horizon=4),[17.0]*4,atol=1e-12)
+
+    def test_kernel_system_and_prediction(self):
+        values=np.array([r['gross_profit'] for r in load_data()])
+        f=fit(values,'kernel_ridge',{'alpha':.1,'gamma':.05})
+        X,target=training(values,1); X=(X-f['mu'])/f['scale']
+        K=np.exp(-.05*((X[:,None,:]-X[None,:,:])**2).sum(2))
+        np.testing.assert_allclose((K+.1*np.eye(len(X)))@f['weights'],target-target.mean(),atol=1e-11)
+
+    def test_all_models_ignore_future_suffix(self):
+        rows=load_data(); y=np.array([r['revenue'] for r in rows]); periods=[r['period'] for r in rows]
+        for model in MODELS:
+            before=backtest(y,periods,model,{'alpha':.1,'gamma':.05},[40],4)
+            changed=y.copy();changed[40:]*=2
+            after=backtest(changed,periods,model,{'alpha':.1,'gamma':.05},[40],4)
+            self.assertEqual([r['prediction'] for r in before],[r['prediction'] for r in after])
+
+    def test_selection_does_not_use_control_values(self):
+        rows=load_data(); before=run_research(rows)
+        changed=copy.deepcopy(rows)
+        for i in range(40,len(changed)):
+            for k in ['revenue','gross_profit']: changed[i][k]*=1.03
+        after=run_research(changed)
+        for k in ['revenue','gross_profit']:
+            self.assertEqual(before['targets'][k]['selected'],after['targets'][k]['selected'])
+            for m in MODELS:
+                self.assertEqual(before['targets'][k]['models'][m]['params'],after['targets'][k]['models'][m]['params'])
+                self.assertEqual(before['targets'][k]['models'][m]['validation'],after['targets'][k]['models'][m]['validation'])
+            self.assertEqual(before['targets'][k]['radius80'],after['targets'][k]['radius80'])
+
+    def test_request_rejects_empty_rows_and_bad_parameters(self):
+        cases=[{'rows':[]},{'rows':None},{'horizon':1.5},{'horizon':True},{'horizon':0},
+               {'horizon':5},{'shock':float('inf')},{'shock':-1},{'shock':31},{'shock':True},
+               {'target':'profit'},{'model':'unknown'},[],None]
+        for body in cases:
+            with self.subTest(body=body),self.assertRaises((ValueError,TypeError)):
+                forecast_request(body)
+
+    def test_missing_fields_and_invalid_values(self):
+        for item in [None,{}, {'period':'2024Q5','revenue':1,'gross_profit':1},
+                     {'period':'2024Q1','revenue':True,'gross_profit':1},
+                     {'period':'2024Q1','revenue':None,'gross_profit':1}]:
+            rows=load_data();rows[0]=item
+            with self.subTest(item=item),self.assertRaises(ValueError):validate_rows(rows)
+        with self.assertRaises(ValueError): validate_rows(load_data()[:27])
+
+    def test_invalid_regularization_and_horizon(self):
+        values=[r['revenue'] for r in load_data()]
+        for params in [{'alpha':0},{'alpha':-1},{'alpha':float('nan')},{'gamma':-1}]:
+            with self.subTest(params=params),self.assertRaises(ValueError):
+                predict(values,'kernel_ridge',params)
+        for h in [True,1.5,0,5]:
+            with self.subTest(h=h),self.assertRaises(ValueError):predict(values,'ridge',horizon=h)
+
+    def test_numeric_overflow_is_rejected(self):
+        values=[1e306]*20+[1e307]*4+[1e308]*4
+        with self.assertRaises(ValueError):predict(values,'seasonal_growth')
+
 if __name__=='__main__': unittest.main()
+

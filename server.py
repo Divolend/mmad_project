@@ -11,7 +11,11 @@ def validate_rows(rows):
         raise ValueError('Нужно от 28 до 500 кварталов.')
     result=[]; previous=None
     for r in rows:
-        period=str(r['period'])
+        if not isinstance(r,dict) or not all(k in r for k in ['period',*LABELS]):
+            raise ValueError('Каждая строка должна содержать period, revenue и gross_profit.')
+        period=r['period']
+        if not isinstance(period,str):
+            raise ValueError('Формат периода: 2024Q1.')
         if len(period)!=6 or period[4]!='Q' or not period[:4].isdigit() or period[-1] not in '1234':
             raise ValueError('Формат периода: 2024Q1.')
         code=int(period[:4])*4+int(period[-1])-1
@@ -19,7 +23,11 @@ def validate_rows(rows):
             raise ValueError('В CSV есть пропуск, повтор или нарушен порядок кварталов.')
         previous=code; item={'period':period}
         for key in LABELS:
-            value=float(r[key])
+            if isinstance(r[key],bool) or r[key] is None:
+                raise ValueError('Показатели должны быть конечными положительными числами, млрд руб.')
+            try: value=float(r[key])
+            except (TypeError,ValueError):
+                raise ValueError('Показатели должны быть конечными положительными числами, млрд руб.') from None
             if not math.isfinite(value) or value<=0:
                 raise ValueError('Показатели должны быть конечными положительными числами, млрд руб.')
             item[key]=value
@@ -27,12 +35,17 @@ def validate_rows(rows):
     return result
 
 def forecast_request(body):
-    rows=validate_rows(body.get('rows') or load_data())
+    if not isinstance(body,dict):
+        raise ValueError('Запрос должен быть объектом с параметрами прогноза.')
+    rows=validate_rows(body['rows'] if 'rows' in body else load_data())
     target=body.get('target','revenue'); model=body.get('model','ridge')
     if target not in LABELS or model not in MODELS:
         raise ValueError('Неизвестный показатель или модель.')
-    horizon=int(body.get('horizon',4))
-    if horizon not in range(1,5): raise ValueError('Горизонт от 1 до 4 кварталов.')
+    horizon=body.get('horizon',4)
+    if isinstance(horizon,bool) or not isinstance(horizon,int) or horizon not in range(1,5):
+        raise ValueError('Горизонт от 1 до 4 кварталов, целое число.')
+    if isinstance(body.get('shock',5),bool) or body.get('shock',5) is None:
+        raise ValueError('Стресс от 0 до 30%.')
     shock=float(body.get('shock',5))
     if not math.isfinite(shock) or not 0<=shock<=30: raise ValueError('Стресс от 0 до 30%.')
     research=json.loads((ROOT/'results/research.json').read_text(encoding='utf-8'))
@@ -44,6 +57,8 @@ def forecast_request(body):
     future=[]
     for h,p in enumerate(predictions,1):
         code=last+h
+        if not math.isfinite(p*(1+shock/100)):
+            raise ValueError('Стресс-прогноз выходит за допустимый числовой диапазон.')
         future.append({'period':f'{code//4}Q{code%4+1}','point':p,'stress_minus':p*(1-shock/100),'stress_plus':p*(1+shock/100)})
     return {'rows':rows,'forecast':future,'params':params,'original_dataset':original,'shock':shock,
             'notice':'Условный стресс ± заданный %. Он не является вероятностным интервалом или оценкой влияния ставки/инфляции.'}
@@ -57,6 +72,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path=urlparse(self.path).path
         if path=='/': return self.send(200,(ROOT/'web/index.html').read_bytes(),'text/html; charset=utf-8')
+        if path=='/math.js': return self.send(200,(ROOT/'web/math.js').read_bytes(),'text/javascript; charset=utf-8')
         if path=='/api/data': return self.send(200,{'rows':load_data(),'research':json.loads((ROOT/'results/research.json').read_text(encoding='utf-8'))})
         if path=='/api/provenance': return self.send(200,json.loads((ROOT/'data/provenance.json').read_text(encoding='utf-8')))
         if path=='/data.csv': return self.send(200,(ROOT/'data/x5_quarterly.csv').read_bytes(),'text/csv; charset=utf-8')
