@@ -1,0 +1,1045 @@
+{
+  "publisher": "X5 Group",
+  "source_url": "https://www.x5.ru/wp-content/uploads/2025/05/financial_and_operating_results_q1_2024.xlsx",
+  "landing_url": "https://www.x5.ru/ru/investors/financial-and-operational-results/",
+  "access_date": "2026-12-03",
+  "sha256": "89d41096c90a92bb99ee3ff6af3fffdfbadc95c61a1302172744bd5470260f10",
+  "bytes": 1476642,
+  "scope": "X5 Retail Group N.V. 2011Q1–2024Q1, comparable IAS 17 columns as labelled by publisher",
+  "units": "billion nominal RUB",
+  "provenance": [
+    {
+      "period": "2011Q1",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "W6",
+      "source_value_million_rub": 112554.17672939999,
+      "value_billion_rub": 112.55417672939998
+    },
+    {
+      "period": "2011Q1",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "W8",
+      "source_value_million_rub": 26741.0941686,
+      "value_billion_rub": 26.7410941686
+    },
+    {
+      "period": "2011Q2",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "X6",
+      "source_value_million_rub": 112626.4794612,
+      "value_billion_rub": 112.62647946119999
+    },
+    {
+      "period": "2011Q2",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "X8",
+      "source_value_million_rub": 26495.4810804,
+      "value_billion_rub": 26.4954810804
+    },
+    {
+      "period": "2011Q3",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "Y6",
+      "source_value_million_rub": 105339.75666059999,
+      "value_billion_rub": 105.33975666059999
+    },
+    {
+      "period": "2011Q3",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "Y8",
+      "source_value_million_rub": 24378.048591,
+      "value_billion_rub": 24.378048591
+    },
+    {
+      "period": "2011Q4",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "Z6",
+      "source_value_million_rub": 123664.44024000003,
+      "value_billion_rub": 123.66444024000002
+    },
+    {
+      "period": "2011Q4",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "Z8",
+      "source_value_million_rub": 30500.327714400002,
+      "value_billion_rub": 30.5003277144
+    },
+    {
+      "period": "2012Q1",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AA6",
+      "source_value_million_rub": 117144.91003639999,
+      "value_billion_rub": 117.14491003639999
+    },
+    {
+      "period": "2012Q1",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AA8",
+      "source_value_million_rub": 28666.7949956,
+      "value_billion_rub": 28.6667949956
+    },
+    {
+      "period": "2012Q2",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AB6",
+      "source_value_million_rub": 123636.5124256,
+      "value_billion_rub": 123.6365124256
+    },
+    {
+      "period": "2012Q2",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AB8",
+      "source_value_million_rub": 28246.0973134,
+      "value_billion_rub": 28.2460973134
+    },
+    {
+      "period": "2012Q3",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AC6",
+      "source_value_million_rub": 116084.84591400006,
+      "value_billion_rub": 116.08484591400007
+    },
+    {
+      "period": "2012Q3",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AC8",
+      "source_value_million_rub": 26509.5919382,
+      "value_billion_rub": 26.5095919382
+    },
+    {
+      "period": "2012Q4",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AD6",
+      "source_value_million_rub": 134255.40878099995,
+      "value_billion_rub": 134.25540878099994
+    },
+    {
+      "period": "2012Q4",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AD8",
+      "source_value_million_rub": 32373.78651579999,
+      "value_billion_rub": 32.37378651579999
+    },
+    {
+      "period": "2013Q1",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AE6",
+      "source_value_million_rub": 126523.9540118,
+      "value_billion_rub": 126.5239540118
+    },
+    {
+      "period": "2013Q1",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AE8",
+      "source_value_million_rub": 30901.6787976,
+      "value_billion_rub": 30.901678797600002
+    },
+    {
+      "period": "2013Q2",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AF6",
+      "source_value_million_rub": 133448.8263876098,
+      "value_billion_rub": 133.44882638760978
+    },
+    {
+      "period": "2013Q2",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AF8",
+      "source_value_million_rub": 31573.11600582649,
+      "value_billion_rub": 31.573116005826492
+    },
+    {
+      "period": "2013Q3",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AG6",
+      "source_value_million_rub": 124245.96718788569,
+      "value_billion_rub": 124.2459671878857
+    },
+    {
+      "period": "2013Q3",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AG8",
+      "source_value_million_rub": 31090.945600901607,
+      "value_billion_rub": 31.090945600901605
+    },
+    {
+      "period": "2013Q4",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AH6",
+      "source_value_million_rub": 150341.03982892376,
+      "value_billion_rub": 150.34103982892375
+    },
+    {
+      "period": "2013Q4",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AH8",
+      "source_value_million_rub": 36782,
+      "value_billion_rub": 36.782
+    },
+    {
+      "period": "2014Q1",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AI6",
+      "source_value_million_rub": 144167,
+      "value_billion_rub": 144.167
+    },
+    {
+      "period": "2014Q1",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AI8",
+      "source_value_million_rub": 34646,
+      "value_billion_rub": 34.646
+    },
+    {
+      "period": "2014Q2",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AJ6",
+      "source_value_million_rub": 155579,
+      "value_billion_rub": 155.579
+    },
+    {
+      "period": "2014Q2",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AJ8",
+      "source_value_million_rub": 38110,
+      "value_billion_rub": 38.11
+    },
+    {
+      "period": "2014Q3",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AK6",
+      "source_value_million_rub": 152539,
+      "value_billion_rub": 152.539
+    },
+    {
+      "period": "2014Q3",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AK8",
+      "source_value_million_rub": 37589,
+      "value_billion_rub": 37.589
+    },
+    {
+      "period": "2014Q4",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AL6",
+      "source_value_million_rub": 181588,
+      "value_billion_rub": 181.588
+    },
+    {
+      "period": "2014Q4",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AL8",
+      "source_value_million_rub": 44637,
+      "value_billion_rub": 44.637
+    },
+    {
+      "period": "2015Q1",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AM6",
+      "source_value_million_rub": 182725,
+      "value_billion_rub": 182.725
+    },
+    {
+      "period": "2015Q1",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AM8",
+      "source_value_million_rub": 44896,
+      "value_billion_rub": 44.896
+    },
+    {
+      "period": "2015Q2",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AN6",
+      "source_value_million_rub": 199883,
+      "value_billion_rub": 199.883
+    },
+    {
+      "period": "2015Q2",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AN8",
+      "source_value_million_rub": 48075,
+      "value_billion_rub": 48.075
+    },
+    {
+      "period": "2015Q3",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AO6",
+      "source_value_million_rub": 196093,
+      "value_billion_rub": 196.093
+    },
+    {
+      "period": "2015Q3",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AO8",
+      "source_value_million_rub": 48990,
+      "value_billion_rub": 48.99
+    },
+    {
+      "period": "2015Q4",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AP6",
+      "source_value_million_rub": 230117,
+      "value_billion_rub": 230.117
+    },
+    {
+      "period": "2015Q4",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AP8",
+      "source_value_million_rub": 56429,
+      "value_billion_rub": 56.429
+    },
+    {
+      "period": "2016Q1",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AQ6",
+      "source_value_million_rub": 231611,
+      "value_billion_rub": 231.611
+    },
+    {
+      "period": "2016Q1",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AQ8",
+      "source_value_million_rub": 56191,
+      "value_billion_rub": 56.191
+    },
+    {
+      "period": "2016Q2",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AR6",
+      "source_value_million_rub": 251633,
+      "value_billion_rub": 251.633
+    },
+    {
+      "period": "2016Q2",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AR8",
+      "source_value_million_rub": 59807,
+      "value_billion_rub": 59.807
+    },
+    {
+      "period": "2016Q3",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AS6",
+      "source_value_million_rub": 256247,
+      "value_billion_rub": 256.247
+    },
+    {
+      "period": "2016Q3",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AS8",
+      "source_value_million_rub": 62554,
+      "value_billion_rub": 62.554
+    },
+    {
+      "period": "2016Q4",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AT6",
+      "source_value_million_rub": 294176,
+      "value_billion_rub": 294.176
+    },
+    {
+      "period": "2016Q4",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AT8",
+      "source_value_million_rub": 71433,
+      "value_billion_rub": 71.433
+    },
+    {
+      "period": "2017Q1",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AU6",
+      "source_value_million_rub": 293078,
+      "value_billion_rub": 293.078
+    },
+    {
+      "period": "2017Q1",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AU8",
+      "source_value_million_rub": 70612,
+      "value_billion_rub": 70.612
+    },
+    {
+      "period": "2017Q2",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AV6",
+      "source_value_million_rub": 320801,
+      "value_billion_rub": 320.801
+    },
+    {
+      "period": "2017Q2",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AV8",
+      "source_value_million_rub": 76621,
+      "value_billion_rub": 76.621
+    },
+    {
+      "period": "2017Q3",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AW6",
+      "source_value_million_rub": 319424,
+      "value_billion_rub": 319.424
+    },
+    {
+      "period": "2017Q3",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AW8",
+      "source_value_million_rub": 75765,
+      "value_billion_rub": 75.765
+    },
+    {
+      "period": "2017Q4",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AX6",
+      "source_value_million_rub": 361705,
+      "value_billion_rub": 361.705
+    },
+    {
+      "period": "2017Q4",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AX8",
+      "source_value_million_rub": 85940,
+      "value_billion_rub": 85.94
+    },
+    {
+      "period": "2018Q1",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AY6",
+      "source_value_million_rub": 351518,
+      "value_billion_rub": 351.518
+    },
+    {
+      "period": "2018Q1",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AY8",
+      "source_value_million_rub": 83670,
+      "value_billion_rub": 83.67
+    },
+    {
+      "period": "2018Q2",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "AZ6",
+      "source_value_million_rub": 382559,
+      "value_billion_rub": 382.559
+    },
+    {
+      "period": "2018Q2",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "AZ8",
+      "source_value_million_rub": 91788,
+      "value_billion_rub": 91.788
+    },
+    {
+      "period": "2018Q3",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BA6",
+      "source_value_million_rub": 375505,
+      "value_billion_rub": 375.505
+    },
+    {
+      "period": "2018Q3",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BA8",
+      "source_value_million_rub": 92482,
+      "value_billion_rub": 92.482
+    },
+    {
+      "period": "2018Q4",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BB6",
+      "source_value_million_rub": 422955,
+      "value_billion_rub": 422.955
+    },
+    {
+      "period": "2018Q4",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BB8",
+      "source_value_million_rub": 101780,
+      "value_billion_rub": 101.78
+    },
+    {
+      "period": "2019Q1",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BC6",
+      "source_value_million_rub": 405864,
+      "value_billion_rub": 405.864
+    },
+    {
+      "period": "2019Q1",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BC8",
+      "source_value_million_rub": 100564,
+      "value_billion_rub": 100.564
+    },
+    {
+      "period": "2019Q2",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BD6",
+      "source_value_million_rub": 437311,
+      "value_billion_rub": 437.311
+    },
+    {
+      "period": "2019Q2",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BD8",
+      "source_value_million_rub": 109500,
+      "value_billion_rub": 109.5
+    },
+    {
+      "period": "2019Q3",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BE6",
+      "source_value_million_rub": 421955,
+      "value_billion_rub": 421.955
+    },
+    {
+      "period": "2019Q3",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BE8",
+      "source_value_million_rub": 103493,
+      "value_billion_rub": 103.493
+    },
+    {
+      "period": "2019Q4",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BF6",
+      "source_value_million_rub": 469217,
+      "value_billion_rub": 469.217
+    },
+    {
+      "period": "2019Q4",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BF8",
+      "source_value_million_rub": 112241,
+      "value_billion_rub": 112.241
+    },
+    {
+      "period": "2020Q1",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BG6",
+      "source_value_million_rub": 468994,
+      "value_billion_rub": 468.994
+    },
+    {
+      "period": "2020Q1",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BG8",
+      "source_value_million_rub": 114200,
+      "value_billion_rub": 114.2
+    },
+    {
+      "period": "2020Q2",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BH6",
+      "source_value_million_rub": 493631,
+      "value_billion_rub": 493.631
+    },
+    {
+      "period": "2020Q2",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BH8",
+      "source_value_million_rub": 124727,
+      "value_billion_rub": 124.727
+    },
+    {
+      "period": "2020Q3",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BI6",
+      "source_value_million_rub": 486641,
+      "value_billion_rub": 486.641
+    },
+    {
+      "period": "2020Q3",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BI8",
+      "source_value_million_rub": 122226,
+      "value_billion_rub": 122.226
+    },
+    {
+      "period": "2020Q4",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BJ6",
+      "source_value_million_rub": 528760,
+      "value_billion_rub": 528.76
+    },
+    {
+      "period": "2020Q4",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BJ8",
+      "source_value_million_rub": 126070,
+      "value_billion_rub": 126.07
+    },
+    {
+      "period": "2021Q1",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BK6",
+      "source_value_million_rub": 507191,
+      "value_billion_rub": 507.191
+    },
+    {
+      "period": "2021Q1",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BK8",
+      "source_value_million_rub": 127625,
+      "value_billion_rub": 127.625
+    },
+    {
+      "period": "2021Q2",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BL6",
+      "source_value_million_rub": 546512,
+      "value_billion_rub": 546.512
+    },
+    {
+      "period": "2021Q2",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BL8",
+      "source_value_million_rub": 138090,
+      "value_billion_rub": 138.09
+    },
+    {
+      "period": "2021Q3",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BM6",
+      "source_value_million_rub": 543586,
+      "value_billion_rub": 543.586
+    },
+    {
+      "period": "2021Q3",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BM8",
+      "source_value_million_rub": 140163,
+      "value_billion_rub": 140.163
+    },
+    {
+      "period": "2021Q4",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BN6",
+      "source_value_million_rub": 607530,
+      "value_billion_rub": 607.53
+    },
+    {
+      "period": "2021Q4",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BN8",
+      "source_value_million_rub": 147485,
+      "value_billion_rub": 147.485
+    },
+    {
+      "period": "2022Q1",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BO6",
+      "source_value_million_rub": 604230,
+      "value_billion_rub": 604.23
+    },
+    {
+      "period": "2022Q1",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BO8",
+      "source_value_million_rub": 148472,
+      "value_billion_rub": 148.472
+    },
+    {
+      "period": "2022Q2",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BP6",
+      "source_value_million_rub": 647950,
+      "value_billion_rub": 647.95
+    },
+    {
+      "period": "2022Q2",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BP8",
+      "source_value_million_rub": 164957,
+      "value_billion_rub": 164.957
+    },
+    {
+      "period": "2022Q3",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BQ6",
+      "source_value_million_rub": 647869,
+      "value_billion_rub": 647.869
+    },
+    {
+      "period": "2022Q3",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BQ8",
+      "source_value_million_rub": 155268,
+      "value_billion_rub": 155.268
+    },
+    {
+      "period": "2022Q4",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BR6",
+      "source_value_million_rub": 705183,
+      "value_billion_rub": 705.183
+    },
+    {
+      "period": "2022Q4",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BR8",
+      "source_value_million_rub": 158047,
+      "value_billion_rub": 158.047
+    },
+    {
+      "period": "2023Q1",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BS6",
+      "source_value_million_rub": 696364,
+      "value_billion_rub": 696.364
+    },
+    {
+      "period": "2023Q1",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BS8",
+      "source_value_million_rub": 164949,
+      "value_billion_rub": 164.949
+    },
+    {
+      "period": "2023Q2",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BT6",
+      "source_value_million_rub": 772043,
+      "value_billion_rub": 772.043
+    },
+    {
+      "period": "2023Q2",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BT8",
+      "source_value_million_rub": 185835,
+      "value_billion_rub": 185.835
+    },
+    {
+      "period": "2023Q3",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BU6",
+      "source_value_million_rub": 796236,
+      "value_billion_rub": 796.236
+    },
+    {
+      "period": "2023Q3",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BU8",
+      "source_value_million_rub": 194652,
+      "value_billion_rub": 194.652
+    },
+    {
+      "period": "2023Q4",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BV6",
+      "source_value_million_rub": 881216,
+      "value_billion_rub": 881.216
+    },
+    {
+      "period": "2023Q4",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BV8",
+      "source_value_million_rub": 212340,
+      "value_billion_rub": 212.34
+    },
+    {
+      "period": "2024Q1",
+      "indicator": "revenue",
+      "sheet": "Profit and Loss",
+      "cell": "BW6",
+      "source_value_million_rub": 886220,
+      "value_billion_rub": 886.22
+    },
+    {
+      "period": "2024Q1",
+      "indicator": "gross_profit",
+      "sheet": "Profit and Loss",
+      "cell": "BW8",
+      "source_value_million_rub": 209603,
+      "value_billion_rub": 209.603
+    }
+  ],
+  "annual_reconciliation": [
+    {
+      "year": 2011,
+      "indicator": "revenue",
+      "annual": 454.1848530912,
+      "quarter_sum": 454.1848530912,
+      "difference": 0.0
+    },
+    {
+      "year": 2011,
+      "indicator": "gross_profit",
+      "annual": 108.11495155440001,
+      "quarter_sum": 108.1149515544,
+      "difference": -1.4210854715202004e-14
+    },
+    {
+      "year": 2012,
+      "indicator": "revenue",
+      "annual": 491.121677157,
+      "quarter_sum": 491.121677157,
+      "difference": 0.0
+    },
+    {
+      "year": 2012,
+      "indicator": "gross_profit",
+      "annual": 115.796270763,
+      "quarter_sum": 115.796270763,
+      "difference": 0.0
+    },
+    {
+      "year": 2013,
+      "indicator": "revenue",
+      "annual": 534.5597874162193,
+      "quarter_sum": 534.5597874162193,
+      "difference": 0.0
+    },
+    {
+      "year": 2013,
+      "indicator": "gross_profit",
+      "annual": 130.3478205100822,
+      "quarter_sum": 130.3477404043281,
+      "difference": -8.010575407979559e-05
+    },
+    {
+      "year": 2014,
+      "indicator": "revenue",
+      "annual": 633.873,
+      "quarter_sum": 633.873,
+      "difference": 0.0
+    },
+    {
+      "year": 2014,
+      "indicator": "gross_profit",
+      "annual": 154.982,
+      "quarter_sum": 154.982,
+      "difference": 0.0
+    },
+    {
+      "year": 2015,
+      "indicator": "revenue",
+      "annual": 808.818,
+      "quarter_sum": 808.818,
+      "difference": 0.0
+    },
+    {
+      "year": 2015,
+      "indicator": "gross_profit",
+      "annual": 198.39,
+      "quarter_sum": 198.39000000000001,
+      "difference": 2.842170943040401e-14
+    },
+    {
+      "year": 2016,
+      "indicator": "revenue",
+      "annual": 1033.667,
+      "quarter_sum": 1033.667,
+      "difference": 0.0
+    },
+    {
+      "year": 2016,
+      "indicator": "gross_profit",
+      "annual": 249.985,
+      "quarter_sum": 249.985,
+      "difference": 0.0
+    },
+    {
+      "year": 2017,
+      "indicator": "revenue",
+      "annual": 1295.008,
+      "quarter_sum": 1295.0079999999998,
+      "difference": -2.2737367544323206e-13
+    },
+    {
+      "year": 2017,
+      "indicator": "gross_profit",
+      "annual": 308.938,
+      "quarter_sum": 308.938,
+      "difference": 0.0
+    },
+    {
+      "year": 2018,
+      "indicator": "revenue",
+      "annual": 1532.537,
+      "quarter_sum": 1532.537,
+      "difference": 0.0
+    },
+    {
+      "year": 2018,
+      "indicator": "gross_profit",
+      "annual": 369.72,
+      "quarter_sum": 369.72,
+      "difference": 0.0
+    },
+    {
+      "year": 2019,
+      "indicator": "revenue",
+      "annual": 1734.347,
+      "quarter_sum": 1734.347,
+      "difference": 0.0
+    },
+    {
+      "year": 2019,
+      "indicator": "gross_profit",
+      "annual": 425.798,
+      "quarter_sum": 425.798,
+      "difference": 0.0
+    },
+    {
+      "year": 2020,
+      "indicator": "revenue",
+      "annual": 1978.026,
+      "quarter_sum": 1978.026,
+      "difference": 0.0
+    },
+    {
+      "year": 2020,
+      "indicator": "gross_profit",
+      "annual": 487.223,
+      "quarter_sum": 487.223,
+      "difference": 0.0
+    },
+    {
+      "year": 2021,
+      "indicator": "revenue",
+      "annual": 2204.819,
+      "quarter_sum": 2204.819,
+      "difference": 0.0
+    },
+    {
+      "year": 2021,
+      "indicator": "gross_profit",
+      "annual": 553.363,
+      "quarter_sum": 553.363,
+      "difference": 0.0
+    },
+    {
+      "year": 2022,
+      "indicator": "revenue",
+      "annual": 2605.232,
+      "quarter_sum": 2605.232,
+      "difference": 0.0
+    },
+    {
+      "year": 2022,
+      "indicator": "gross_profit",
+      "annual": 626.744,
+      "quarter_sum": 626.744,
+      "difference": 0.0
+    },
+    {
+      "year": 2023,
+      "indicator": "revenue",
+      "annual": 3145.859,
+      "quarter_sum": 3145.859,
+      "difference": 0.0
+    },
+    {
+      "year": 2023,
+      "indicator": "gross_profit",
+      "annual": 757.776,
+      "quarter_sum": 757.7760000000001,
+      "difference": 1.1368683772161603e-13
+    }
+  ],
+  "limitation": "Retrospective revised dataset. Publication vintages not reconstructed. Not a real-time trading experiment."
+}
