@@ -1,6 +1,31 @@
 /* Same equations and fixed parameters as forecast.py. No external dependencies. */
 const MODEL_NAMES = ['seasonal_naive', 'seasonal_growth', 'ridge', 'kernel_ridge'];
 const TARGET_NAMES = ['revenue', 'gross_profit'];
+const MAX_FORECAST_HORIZON = 16;
+const FORECAST_PERIODS = ['next', '2026', '2027', '2026-2027'];
+function periodCode(period) {
+  return Number(period.slice(0, 4)) * 4 + Number(period.at(-1)) - 1;
+}
+function periodLabel(code) { return Math.floor(code / 4) + 'Q' + (code % 4 + 1); }
+function forecastWindow(rows, body) {
+  const period = body.forecast_period ?? 'next', last = periodCode(rows.at(-1).period);
+  if (!FORECAST_PERIODS.includes(period)) throw Error('Выберите ближайшие кварталы, 2026, 2027 или 2026–2027 годы');
+  let horizon = Object.hasOwn(body, 'horizon') ? body.horizon : 4;
+  let start = last + 1, end;
+  if (period !== 'next') {
+    const firstYear = period === '2026-2027' ? 2026 : Number(period);
+    const lastYear = period === '2026-2027' ? 2027 : firstYear;
+    start = Math.max(start, firstYear * 4);
+    end = lastYear * 4 + 3;
+    if (end <= last) throw Error('В выбранном году уже есть все факты. Выберите более поздний период');
+    horizon = end - last;
+  }
+  if (!Number.isInteger(horizon) || horizon < 1 || horizon > MAX_FORECAST_HORIZON)
+    throw Error('Горизонт от 1 до 16 кварталов. Для выбранного года загрузите более свежий ряд CSV');
+  end ??= last + horizon;
+  if (end > 9999 * 4 + 3) throw Error('Прогноз выходит за допустимый диапазон календаря');
+  return {period, horizon, start, end, last};
+}
 function mean(a) { return a.reduce((x, y) => x + y, 0) / a.length; }
 function median(a) {
   a = [...a].sort((x, y) => x - y);
@@ -34,7 +59,7 @@ function modelForecast(values, model, params = {}, horizon = 4, startQuarter = 1
   if (!Array.isArray(values) || values.length < 12 || values.some(v => typeof v !== 'number' || !Number.isFinite(v) || v <= 0))
     throw Error('Для модели нужны положительные значения минимум за 12 кварталов');
   if (!MODEL_NAMES.includes(model)) throw Error('Неизвестная модель');
-  if (!Number.isInteger(horizon) || horizon < 1 || horizon > 4) throw Error('Горизонт от 1 до 4 кварталов');
+  if (!Number.isInteger(horizon) || horizon < 1 || horizon > MAX_FORECAST_HORIZON) throw Error('Горизонт от 1 до 16 кварталов');
   if (!Number.isInteger(startQuarter) || startQuarter < 1 || startQuarter > 4) throw Error('Начальный квартал от 1 до 4');
   const alpha = params.alpha ?? 1, gamma = params.gamma ?? 0.2;
   if (['ridge', 'kernel_ridge'].includes(model) && (!Number.isFinite(alpha) || alpha <= 0)) throw Error('Параметр α должен быть положительным');
@@ -106,18 +131,23 @@ function parseCSV(text) {
 function localForecast(body, data, research) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) throw Error('Некорректный запрос');
   const rows = validateData(Object.hasOwn(body, 'rows') ? body.rows : data), target = body.target ?? 'revenue',
-    model = body.model ?? 'ridge', horizon = Object.hasOwn(body, 'horizon') ? body.horizon : 4, shock = Object.hasOwn(body, 'shock') ? body.shock : 5;
+    model = body.model ?? 'ridge', shock = Object.hasOwn(body, 'shock') ? body.shock : 5;
   if (!TARGET_NAMES.includes(target) || !MODEL_NAMES.includes(model)) throw Error('Неизвестный показатель или модель');
-  if (!Number.isInteger(horizon) || horizon < 1 || horizon > 4) throw Error('Горизонт от 1 до 4 кварталов');
+  const window = forecastWindow(rows, body), horizon = window.horizon;
   if (typeof shock !== 'number' || !Number.isFinite(shock) || shock < 0 || shock > 30) throw Error('Стресс от 0 до 30%');
   const orig = JSON.stringify(rows) === JSON.stringify(data), params = orig ? research.targets[target].models[model].params : {alpha: 0.1, gamma: 0.05};
   const points = modelForecast(rows.map(r => r[target]), model, params, horizon, Number(rows[0].period.at(-1)));
-  const last = Number(rows.at(-1).period.slice(0, 4)) * 4 + Number(rows.at(-1).period.at(-1)) - 1;
-  return {rows, params, shock, original_dataset: orig, forecast: points.map((point, i) => {
+  const last = window.last;
+  const forecast = points.map((point, i) => {
     const code = last + i + 1;
     const minus = point * (1 - shock / 100), plus = point * (1 + shock / 100);
     if (![minus, plus].every(v => Number.isFinite(v) && v > 0)) throw Error('Стресс-прогноз выходит за допустимый числовой диапазон');
-    return {period: Math.floor(code / 4) + 'Q' + (code % 4 + 1), point, stress_minus: minus, stress_plus: plus};
-  })};
+    return {period: periodLabel(code), point, stress_minus: minus, stress_plus: plus, step: i + 1};
+  });
+  return {rows, params, shock, original_dataset: orig, forecast,
+    selected_forecast: forecast.filter(r => periodCode(r.period) >= window.start),
+    forecast_period: window.period, horizon, long_horizon: horizon > 4,
+    selection_start: periodLabel(window.start), selection_end: periodLabel(window.end),
+    notice: horizon > 4 ? 'Дальний сценарный прогноз: точность на горизонтах более 4 кварталов не проверена. Метрики исследования X5 к этому горизонту не относятся.' : ''};
 }
-if (typeof module !== 'undefined') module.exports = {modelForecast, validateData, parseCSV, localForecast, feature, solve};
+if (typeof module !== 'undefined') module.exports = {modelForecast, validateData, parseCSV, localForecast, feature, solve, forecastWindow, periodCode, periodLabel, MAX_FORECAST_HORIZON};

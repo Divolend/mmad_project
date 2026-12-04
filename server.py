@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 import numpy as np
-from forecast import ROOT, LABELS, MODELS, load_data, predict
+from forecast import ROOT, LABELS, MODELS, MAX_FORECAST_HORIZON, load_data, predict
 
 def validate_rows(rows):
     if not isinstance(rows,list) or not 28<=len(rows)<=500:
@@ -41,9 +41,25 @@ def forecast_request(body):
     target=body.get('target','revenue'); model=body.get('model','ridge')
     if target not in LABELS or model not in MODELS:
         raise ValueError('Неизвестный показатель или модель.')
+    period=body.get('forecast_period','next')
+    if period is None: period='next'
+    if period not in ('next','2026','2027','2026-2027'):
+        raise ValueError('Выберите ближайшие кварталы, 2026, 2027 или 2026–2027 годы.')
+    last=int(rows[-1]['period'][:4])*4+int(rows[-1]['period'][-1])-1
+    start=last+1
     horizon=body.get('horizon',4)
-    if isinstance(horizon,bool) or not isinstance(horizon,int) or horizon not in range(1,5):
-        raise ValueError('Горизонт от 1 до 4 кварталов, целое число.')
+    if period!='next':
+        first_year=2026 if period=='2026-2027' else int(period)
+        last_year=2027 if period=='2026-2027' else first_year
+        start=max(start,first_year*4)
+        end=last_year*4+3
+        if end<=last:
+            raise ValueError('В выбранном году уже есть все факты. Выберите более поздний период.')
+        horizon=end-last
+    if isinstance(horizon,bool) or not isinstance(horizon,int) or not 1<=horizon<=MAX_FORECAST_HORIZON:
+        raise ValueError('Горизонт от 1 до 16 кварталов. Для выбранного года загрузите более свежий ряд CSV.')
+    if last+horizon>9999*4+3:
+        raise ValueError('Прогноз выходит за допустимый диапазон календаря.')
     if isinstance(body.get('shock',5),bool) or body.get('shock',5) is None:
         raise ValueError('Стресс от 0 до 30%.')
     shock=float(body.get('shock',5))
@@ -53,15 +69,18 @@ def forecast_request(body):
     params=research['targets'][target]['models'][model]['params'] if original else {'alpha':0.1,'gamma':0.05}
     values=[r[target] for r in rows]
     predictions=predict(values,model,params,horizon,int(rows[0]['period'][-1]))
-    last=int(rows[-1]['period'][:4])*4+int(rows[-1]['period'][-1])-1
     future=[]
     for h,p in enumerate(predictions,1):
         code=last+h
         if not math.isfinite(p*(1+shock/100)):
             raise ValueError('Стресс-прогноз выходит за допустимый числовой диапазон.')
-        future.append({'period':f'{code//4}Q{code%4+1}','point':p,'stress_minus':p*(1-shock/100),'stress_plus':p*(1+shock/100)})
+        future.append({'period':f'{code//4}Q{code%4+1}','point':p,'stress_minus':p*(1-shock/100),'stress_plus':p*(1+shock/100),'step':h})
     return {'rows':rows,'forecast':future,'params':params,'original_dataset':original,'shock':shock,
-            'notice':'Условный стресс ± заданный %. Он не является вероятностным интервалом или оценкой влияния ставки/инфляции.'}
+            'selected_forecast':[r for r in future if int(r['period'][:4])*4+int(r['period'][-1])-1>=start],
+            'forecast_period':period,'horizon':horizon,'long_horizon':horizon>4,
+            'selection_start':f'{start//4}Q{start%4+1}',
+            'selection_end':future[-1]['period'],
+            'notice':'Дальний сценарный прогноз: точность на горизонтах более 4 кварталов не проверена. Метрики исследования X5 к этому горизонту не относятся.' if horizon>4 else ''}
 
 class Handler(BaseHTTPRequestHandler):
     def send(self,status,data,mime='application/json; charset=utf-8'):

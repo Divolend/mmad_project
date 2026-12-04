@@ -7,6 +7,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent
 LABELS = {'revenue': 'Выручка', 'gross_profit': 'Валовая прибыль'}
 MODELS = ['seasonal_naive', 'seasonal_growth', 'ridge', 'kernel_ridge']
+MAX_FORECAST_HORIZON = 16
 NAMES = {'seasonal_naive': 'Сезонный наивный', 'seasonal_growth': 'Сезонный с ростом', 'ridge': 'Гребневая регрессия', 'kernel_ridge': 'Ядерная регрессия'}
 FEATURES = ['Рост год к году: лаг 1', 'Рост год к году: лаг 2', 'Рост год к году: лаг 4', 'Средний рост за 4 квартала', 'Синус квартала', 'Косинус квартала']
 
@@ -99,8 +100,8 @@ def next_value(fitted, history):
     return value
 
 def predict(values, model, params=None, horizon=1, start_quarter=1):
-    if isinstance(horizon, bool) or not isinstance(horizon, (int, np.integer)) or horizon not in range(1,5):
-        raise ValueError('Горизонт должен быть от 1 до 4 кварталов.')
+    if isinstance(horizon, bool) or not isinstance(horizon, (int, np.integer)) or not 1 <= horizon <= MAX_FORECAST_HORIZON:
+        raise ValueError('Горизонт должен быть от 1 до 16 кварталов.')
     fitted=fit(values,model,params,start_quarter)
     history=list(values); out=[]
     for _ in range(horizon):

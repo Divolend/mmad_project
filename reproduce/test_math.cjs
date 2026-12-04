@@ -14,7 +14,7 @@ assert.equal(parseCSV('\ufeff'+fs.readFileSync(__dirname+'/../data/x5_quarterly.
 const csv='period,revenue,gross_profit\n'+data.map(r=>[r.period,r.revenue,r.gross_profit].join(',')).join('\n');
 for(const bad of [csv.replace(String(data[0].revenue)+',','112,554,'),csv.replace(String(data[0].revenue)+',','NaN,'),csv.replace('2011Q2','2011Q1'),csv.replace('period,revenue,gross_profit','period;revenue;gross_profit'),csv.replace(String(data[0].revenue)+',','0x10,')])assert.throws(()=>parseCSV(bad));
 for(const rows of [[],null,[...data.slice(0,27)],[...data.slice(0,52),null],data.map((r,i)=>i? r:{...r,revenue:true}),data.map((r,i)=>i? r:{...r,gross_profit:0})])assert.throws(()=>validateData(rows));
-for(const body of [{rows:[]},{rows:null},{horizon:1.5},{horizon:0},{horizon:5},{horizon:null},{shock:-1},{shock:31},{shock:Infinity},{shock:null},{target:'profit'},{model:'unknown'}])assert.throws(()=>localForecast(body,data,research));
+for(const body of [{rows:[]},{rows:null},{horizon:1.5},{horizon:0},{horizon:17},{horizon:null},{shock:-1},{shock:31},{shock:Infinity},{shock:null},{target:'profit'},{model:'unknown'}])assert.throws(()=>localForecast(body,data,research));
 for(const model of ['seasonal_naive','seasonal_growth','ridge','kernel_ridge']){
  const result=localForecast({target:'revenue',model,horizon:4,shock:10},data,research);
  assert.equal(result.forecast[0].period,'2024Q2');assert.equal(result.forecast[3].period,'2025Q1');

@@ -72,7 +72,7 @@ class ForecastTests(unittest.TestCase):
 
     def test_request_rejects_empty_rows_and_bad_parameters(self):
         cases=[{'rows':[]},{'rows':None},{'horizon':1.5},{'horizon':True},{'horizon':0},
-               {'horizon':5},{'shock':float('inf')},{'shock':-1},{'shock':31},{'shock':True},
+               {'horizon':17},{'shock':float('inf')},{'shock':-1},{'shock':31},{'shock':True},
                {'target':'profit'},{'model':'unknown'},[],None]
         for body in cases:
             with self.subTest(body=body),self.assertRaises((ValueError,TypeError)):
@@ -91,12 +91,63 @@ class ForecastTests(unittest.TestCase):
         for params in [{'alpha':0},{'alpha':-1},{'alpha':float('nan')},{'gamma':-1}]:
             with self.subTest(params=params),self.assertRaises(ValueError):
                 predict(values,'kernel_ridge',params)
-        for h in [True,1.5,0,5]:
+        for h in [True,1.5,0,17]:
             with self.subTest(h=h),self.assertRaises(ValueError):predict(values,'ridge',horizon=h)
 
     def test_numeric_overflow_is_rejected(self):
         values=[1e306]*20+[1e307]*4+[1e308]*4
         with self.assertRaises(ValueError):predict(values,'seasonal_growth')
+
+    def test_calendar_forecasts_for_2026_and_2027(self):
+        for target in ['revenue','gross_profit']:
+            for model in MODELS:
+                full=forecast_request({'target':target,'model':model,'horizon':16})
+                for period,first,last,count,horizon in [
+                    ('2026','2026Q1','2026Q4',4,11),
+                    ('2027','2027Q1','2027Q4',4,15),
+                    ('2026-2027','2026Q1','2027Q4',8,15)]:
+                    with self.subTest(target=target,model=model,period=period):
+                        out=forecast_request({'target':target,'model':model,'forecast_period':period})
+                        self.assertEqual(len(out['forecast']),horizon)
+                        self.assertEqual(out['forecast'],full['forecast'][:horizon])
+                        selected=out['selected_forecast']
+                        self.assertEqual(len(selected),count)
+                        self.assertEqual(selected[0]['period'],first)
+                        self.assertEqual(selected[-1]['period'],last)
+                        self.assertTrue(out['long_horizon'])
+                        self.assertTrue(out['notice'])
+                        self.assertTrue(all(math.isfinite(r['point']) and r['point']>0 for r in selected))
+
+    def test_calendar_selection_after_recent_uploaded_facts(self):
+        rows=copy.deepcopy(load_data())
+        for r in rows:
+            code=int(r['period'][:4])*4+int(r['period'][-1])-1+10
+            r['period']=f'{code//4}Q{code%4+1}'
+        self.assertEqual(rows[-1]['period'],'2026Q3')
+        out=forecast_request({'rows':rows,'forecast_period':'2026'})
+        self.assertEqual([r['period'] for r in out['selected_forecast']],['2026Q4'])
+        self.assertFalse(out['long_horizon'])
+        out=forecast_request({'rows':rows,'forecast_period':'2027'})
+        self.assertEqual(len(out['forecast']),5)
+        self.assertEqual(len(out['selected_forecast']),4)
+        self.assertEqual(out['selected_forecast'][0]['step'],2)
+
+    def test_calendar_selection_rejects_invalid_or_unreachable_years(self):
+        for period in ['2030',2027,False,[],{}]:
+            with self.subTest(period=period),self.assertRaises((ValueError,TypeError)):
+                forecast_request({'forecast_period':period})
+        rows=load_data()[:28]
+        with self.assertRaises(ValueError):forecast_request({'rows':rows,'forecast_period':'2027'})
+        rows=copy.deepcopy(load_data())
+        for i,r in enumerate(rows):
+            code=2028*4-len(rows)+1+i
+            r['period']=f'{code//4}Q{code%4+1}'
+        with self.assertRaises(ValueError):forecast_request({'rows':rows,'forecast_period':'2027'})
+
+    def test_long_recursive_forecast_matches_known_growth(self):
+        values=[10*1.03**i*[1,1.1,.95,1.2][i%4] for i in range(40)]
+        expected=[10*1.03**i*[1,1.1,.95,1.2][i%4] for i in range(40,56)]
+        np.testing.assert_allclose(predict(values,'seasonal_growth',horizon=16),expected,rtol=1e-12)
 
 if __name__=='__main__': unittest.main()
 
